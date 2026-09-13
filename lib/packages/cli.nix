@@ -4,6 +4,7 @@
 with pkgs;
 [
   bat
+  bind
   # busybox
   # cava
   eza

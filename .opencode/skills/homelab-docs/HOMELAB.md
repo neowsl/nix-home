@@ -233,17 +233,20 @@ First ML model download + photo processing is RAM/CPU-heavy.
 
 ## Verification
 
+Shortcut: `just verify-homelab` (runs the read-only checks below; the
+`sshd -T` line prompts for the server sudo password).
+
 ```sh
 dig doubleclick.net @192.168.1.1      # 0.0.0.0  (router forwards to AdGuard)
-dig +short adguard.nealwang.dev       # Cloudflare edge IPs
-curl -sI https://adguard.nealwang.dev # 200
+dig +short git.nealwang.dev           # Cloudflare edge IPs
+curl -sI https://git.nealwang.dev    # 200  (Forgejo)
 curl -sI https://photos.nealwang.dev  # 200  (Immich)
 ssh minas-tirith hostname # minas-tirith  (direct via WARP Infra Access)
 ssh minas-tirith 'sudo sshd -T | grep -i macs'
 systemctl is-active cloudflared-tunnel-876e057d-dd25-4e7a-89c8-f242719b4a6a.service
 systemctl status forgejo-runner        # runner gimli, label mordor
 systemctl status immich-server         # Immich server (services.immich)
-systemctl is-active immich-machine-learning immich-postgres immich-redis
+systemctl is-active immich-machine-learning postgresql redis-immich
 ```
 
 ## Client-side SSH: Cloudflare Infrastructure Access via WARP (preferred)
