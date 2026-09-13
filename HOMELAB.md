@@ -75,12 +75,27 @@ minas-tirith (server, 192.168.1.12, WiFi wlp0s20f0u4, NixOS) — Mesh node (Mesh
    identity and presents a short-lived cert to sshd — **no SSH key or
    `authorized_keys` needed on either side**.
 
-## Credential files (imperative, not in the repo)
+## Credential files (sops-nix managed)
+
+Secrets live encrypted in `nixos/secrets/secrets.yaml` (age recipients: server host
+SSH key + laptop admin key, see `nixos/.sops.yaml`) and are deployed by sops-nix:
+
+- `/run/secrets/cloudflared-tunnel.json` — tunnel credential JSON (`0400`, root,
+  tmpfs). Wired via `sops.secrets."cloudflared-tunnel.json"` → `credentialsFile`.
+  Delete the legacy `/etc/cloudflared/<uuid>.json` after the first sops rebuild.
+- `/etc/miniflux/admin.env` — now at sops default path
+  (`/run/secrets/miniflux-admin.env`), referenced by `adminCredentialsFile`.
+- `/etc/forgejo-runner/config.yaml` — rendered by
+  `sops.templates."forgejo-runner-config.yaml"` from `forgejo-runner-uuid` +
+  `forgejo-runner-token` (static `url`/`labels` stay in Nix).
+- `neo` password hash — `sops.secrets."neo-password"` (`neededForUsers=true`).
+
+Edit values with `sops nixos/secrets/secrets.yaml`, then on the server
+`just sync-nixos && sudo nixos-rebuild switch --flake /etc/nixos#minas-tirith`.
+Legacy: `/etc/nixos/secrets/forgejo-runner-token` (stale manual file, delete after
+the first sops rebuild). The CA pubkey below stays public (not a secret):
 
 **On the server** (root-owned, never commit these):
-- `/etc/cloudflared/876e057d-dd25-4e7a-89c8-f242719b4a6a.json` — tunnel credential
-  JSON (`r--------`, root). Declarative config points at it via
-  `services.cloudflared.tunnels."<uuid>".credentialsFile`.
 - `/etc/ssh/cloudflare-ca.pub` — the CA public key above (content in section above).
 
 **On the laptop** `~/.cloudflared/`:
@@ -95,10 +110,9 @@ minas-tirith (server, 192.168.1.12, WiFi wlp0s20f0u4, NixOS) — Mesh node (Mesh
 
 ## Server bootstrap (imperative)
 
-1. Copy tunnel JSON + CA pub onto the server:
+1. Copy the CA pub onto the server (public key, stays manual — the tunnel JSON,
+   miniflux env, and runner config now come from sops, step 3 covers them):
    ```
-   sudo mkdir -p /etc/cloudflared
-   sudo install -o root -g root -m 600 <uuid>.json /etc/cloudflared/<uuid>.json
    sudo install -o root -g root -m 644 cloudflare-ca.pub /etc/ssh/cloudflare-ca.pub
    ```
 2. Authorize laptop key for `neo` (via console/first boot):

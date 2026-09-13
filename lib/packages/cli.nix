@@ -14,6 +14,8 @@ with pkgs;
   p7zip
   pfetch
   ripgrep
+  sops
+  ssh-to-age
   tree
   unzip
   usbutils

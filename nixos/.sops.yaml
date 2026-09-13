@@ -1,0 +1,9 @@
+keys:
+    - &minas-tirith age1ksexghh3cts7w4p2scjs0dh37rqrjuuq0x6pv8a6r9zw3mene58qa8wszv
+    - &admin age1l353e4k3h5t7s2jlthdff9pemh436p2m4wdm3es2tuxd2nc2tq8qsjkwzu
+creation_rules:
+    - path_regex: secrets/secrets\.yaml$
+      key_groups:
+          - age:
+                - *minas-tirith
+                - *admin

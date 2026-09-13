@@ -16,6 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     catppuccin.url = "github:catppuccin/nix/release-26.05";
   };
 
@@ -25,6 +30,7 @@
       flake-utils,
       lanzaboote,
       catppuccin,
+      sops-nix,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -59,6 +65,7 @@
           ./hardware-configuration.nix
 
           catppuccin.nixosModules.catppuccin
+          sops-nix.nixosModules.sops
         ];
       };
     };

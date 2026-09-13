@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -51,11 +52,59 @@
     defaultUserShell = pkgs.fish;
     users.neo = {
       isNormalUser = true;
+      hashedPasswordFile = config.sops.secrets."neo-password".path;
       extraGroups = [
         "wheel"
         "networkmanager"
       ];
       linger = true; # allow systemd services to linger
+    };
+  };
+
+  sops = {
+    defaultSopsFile = ../secrets/secrets.yaml;
+    defaultSopsFormat = "yaml";
+    # decrypt with host SSH key (ssh-to-age)
+    # no separate age key file on server
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+
+    secrets = {
+      "cloudflared-tunnel.json" = {
+        owner = "root";
+        group = "root";
+        mode = "0400";
+        restartUnits = [ "cloudflared-tunnel-876e057d-dd25-4e7a-89c8-f242719b4a6a.service" ];
+      };
+      "miniflux-admin.env" = {
+        owner = "root";
+        group = "root";
+        mode = "0400";
+        restartUnits = [ "miniflux.service" ];
+      };
+      "forgejo-runner-uuid" = { };
+      "forgejo-runner-token" = { };
+      "neo-password" = {
+        neededForUsers = true;
+      };
+    };
+
+    templates."forgejo-runner-config.yaml" = {
+      path = "/etc/forgejo-runner/config.yaml";
+      owner = "root";
+      group = "root";
+      mode = "0400";
+      content = ''
+        server:
+          connections:
+            forgejo:
+              url: https://git.nealwang.dev
+              uuid: ${config.sops.placeholder."forgejo-runner-uuid"}
+              token: ${config.sops.placeholder."forgejo-runner-token"}
+        runner:
+          labels:
+            - mordor:docker://node:22-alpine
+      '';
+      restartUnits = [ "forgejo-runner.service" ];
     };
   };
 
@@ -67,7 +116,7 @@
     cloudflared = {
       enable = true;
       tunnels."876e057d-dd25-4e7a-89c8-f242719b4a6a" = {
-        credentialsFile = "/etc/cloudflared/876e057d-dd25-4e7a-89c8-f242719b4a6a.json";
+        credentialsFile = config.sops.secrets."cloudflared-tunnel.json".path;
         default = "http_status:404";
         ingress = {
           "git.nealwang.dev" = "http://localhost:3001";
@@ -103,7 +152,7 @@
     miniflux = {
       enable = true;
       createDatabaseLocally = true;
-      adminCredentialsFile = "/etc/miniflux/admin.env";
+      adminCredentialsFile = config.sops.secrets."miniflux-admin.env".path;
       config = {
         BASE_URL = "https://rss.nealwang.dev";
         FEVER = 1;
