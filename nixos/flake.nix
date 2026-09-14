@@ -22,6 +22,11 @@
     };
 
     catppuccin.url = "github:catppuccin/nix/release-26.05";
+
+    forgesync = {
+      url = "github:lukaswrz/forgesync";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -29,8 +34,9 @@
       nixpkgs,
       flake-utils,
       lanzaboote,
-      catppuccin,
       sops-nix,
+      catppuccin,
+      forgesync,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -66,6 +72,7 @@
 
           catppuccin.nixosModules.catppuccin
           sops-nix.nixosModules.sops
+          forgesync.nixosModules.default
         ];
       };
     };

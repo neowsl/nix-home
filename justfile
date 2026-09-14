@@ -12,4 +12,4 @@ verify-homelab:
     curl -fsSI https://photos.nealwang.dev | head -n 1
     ssh minas-tirith hostname
     ssh -t minas-tirith 'sudo sshd -T | grep -i macs'
-    ssh minas-tirith 'systemctl is-active cloudflared-tunnel-876e057d-dd25-4e7a-89c8-f242719b4a6a.service miniflux.service forgejo-runner.service immich-server.service immich-machine-learning.service postgresql.service redis-immich.service'
+    ssh minas-tirith 'systemctl is-active cloudflared-tunnel-876e057d-dd25-4e7a-89c8-f242719b4a6a.service miniflux.service forgejo-runner.service immich-server.service immich-machine-learning.service postgresql.service redis-immich.service forgesync-job-github.timer'

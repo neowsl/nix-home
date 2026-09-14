@@ -83,6 +83,12 @@
       };
       "forgejo-runner-uuid" = { };
       "forgejo-runner-token" = { };
+      "forgesync.env" = {
+        owner = "root";
+        group = "root";
+        mode = "0400";
+        restartUnits = [ "forgesync-job-github.service" ];
+      };
       "neo-password" = {
         neededForUsers = true;
       };
@@ -140,6 +146,24 @@
         };
         service.DISABLE_REGISTRATION = true;
         session.COOKIE_SECURE = true;
+      };
+    };
+    forgesync = {
+      enable = true;
+      jobs.github = {
+        source = "https://git.nealwang.dev/api/v1";
+        target = "github";
+        settings = {
+          remirror = true;
+          on-commit = true;
+          "mirror-interval" = "8h0m0s";
+          "include-private" = true;
+        };
+        secretFile = config.sops.secrets."forgesync.env".path;
+        timerConfig = {
+          OnCalendar = "weekly";
+          Persistent = true;
+        };
       };
     };
     fstrim.enable = true;

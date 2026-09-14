@@ -89,6 +89,8 @@ SSH key + laptop admin key, see `nixos/.sops.yaml`) and are deployed by sops-nix
   `sops.templates."forgejo-runner-config.yaml"` from `forgejo-runner-uuid` +
   `forgejo-runner-token` (static `url`/`labels` stay in Nix).
 - `neo` password hash — `sops.secrets."neo-password"` (`neededForUsers=true`).
+- `forgesync.env` (`SOURCE_TOKEN`/`TARGET_TOKEN`/`MIRROR_TOKEN`) — GitHub/Forgejo
+  backup tokens, referenced by the forgesync job's `secretFile`.
 
 Edit values with `sops nixos/secrets/secrets.yaml`, then on the server
 `just sync-nixos && sudo nixos-rebuild switch --flake /etc/nixos#minas-tirith`.
@@ -205,6 +207,32 @@ the first sops rebuild). The CA pubkey below stays public (not a secret):
   with the hardening override. Resolved with `Restart = lib.mkForce "always"` in
   `nixos/hosts/minas-tirith.nix` (keeps "never give up permanently" behavior).
 
+## Forgejo → GitHub backup (`forgesync` → `github.com/neowsl`)
+
+One-way backup of **all** Forgejo repos (including private, code-only — no
+issues/PRs on GitHub) via the forgesync flake
+(`services.forgesync.jobs.github` in `nixos/hosts/minas-tirith.nix`).
+Mechanism split: a daily systemd timer runs forgesync (discovers repos,
+creates missing GitHub repos, syncs metadata, sets up push mirrors);
+Forgejo then pushes code itself every 8h + on every commit.
+
+- **Tokens** (manual, then into `sops nixos/secrets/secrets.yaml` as
+  `forgesync.env`, deployed to `/run/secrets/forgesync.env`):
+  - `SOURCE_TOKEN` — Forgejo UI → Settings → Applications, scopes
+    `write:repository` + `read:user`.
+  - `TARGET_TOKEN` — GitHub fine-grained PAT: Administration read+write,
+    Contents read-only, Metadata read-only.
+  - `MIRROR_TOKEN` — GitHub fine-grained PAT: Contents read+write,
+    Metadata read-only (used by Forgejo's HTTPS push to GitHub).
+- **First run:** after rebuild, `systemctl start forgesync-job-github.service`,
+  then confirm repos appear under `neowsl`. Afterwards flip `remirror` to
+  `false` in the job settings (follow-up commit) — it recreates push mirrors
+  on every run and is only needed when mirror fields change.
+- **Gotcha — name collisions:** forgesync overwrites same-named repos at the
+  destination. First run should target an account without conflicting repos.
+- Verify: `systemctl is-active forgesync-job-github.timer` (also in
+  `just verify-homelab`); `journalctl -u forgesync-job-github.service`.
+
 ## Immich (`photos.nealwang.dev`)
 
 Self-hosted photo/video manager, exposed publicly via the tunnel. Managed by the
@@ -247,6 +275,7 @@ systemctl is-active cloudflared-tunnel-876e057d-dd25-4e7a-89c8-f242719b4a6a.serv
 systemctl status forgejo-runner        # runner gimli, label mordor
 systemctl status immich-server         # Immich server (services.immich)
 systemctl is-active immich-machine-learning postgresql redis-immich
+systemctl is-active forgesync-job-github.timer  # GitHub backup (daily)
 ```
 
 ## Client-side SSH: Cloudflare Infrastructure Access via WARP (preferred)
