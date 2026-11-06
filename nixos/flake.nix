@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -32,6 +33,7 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-unstable,
       flake-utils,
       lanzaboote,
       sops-nix,
@@ -63,17 +65,26 @@
         ];
       };
 
-      nixosConfigurations.minas-tirith = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+      nixosConfigurations.minas-tirith =
+        let
+          pkgs-unstable = import nixpkgs-unstable {
+            system = "x86_64-linux";
+            config.allowUnfree = true;
+          };
+        in
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
 
-        modules = [
-          ./hosts/minas-tirith.nix
-          ./hardware-configuration.nix
+          extraArgs = { inherit pkgs-unstable; };
 
-          catppuccin.nixosModules.catppuccin
-          sops-nix.nixosModules.sops
-          forgesync.nixosModules.default
-        ];
-      };
+          modules = [
+            ./hosts/minas-tirith.nix
+            ./hardware-configuration.nix
+
+            catppuccin.nixosModules.catppuccin
+            sops-nix.nixosModules.sops
+            forgesync.nixosModules.default
+          ];
+        };
     };
 }

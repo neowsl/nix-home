@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
   lib,
   ...
 }:
@@ -121,6 +122,7 @@
     };
     cloudflared = {
       enable = true;
+      package = pkgs-unstable.cloudflared;
       tunnels."876e057d-dd25-4e7a-89c8-f242719b4a6a" = {
         credentialsFile = config.sops.secrets."cloudflared-tunnel.json".path;
         default = "http_status:404";
@@ -169,6 +171,7 @@
     fstrim.enable = true;
     immich = {
       enable = true;
+      package = pkgs-unstable.immich;
       port = 2283;
       host = "0.0.0.0";
       openFirewall = true;
