@@ -63,7 +63,7 @@ binds {
     Mod+Return { spawn "ghostty"; }
     Mod+E      { spawn "emacsclient" "-c" "-a" ""; }
     Mod+B      { spawn "zen"; }
-    Mod+T      { spawn "thunar"; }
+    Mod+M      { spawn "dfiles"; }
     Mod+O      { spawn "obsidian"; }
     Mod+Tab    { spawn "kitty" "--class" "float" "hashword"; }
     Mod+Equal  { spawn "qalculate-gtk"; }

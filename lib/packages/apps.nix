@@ -8,6 +8,8 @@ with pkgs;
   audacity
   chromium
   dl-librescore
+  dux-files
+  dux-calendar
   pkgs-unstable.electron-mail
   evince
   firefox-bin
@@ -33,5 +35,4 @@ with pkgs;
       tumbler
     ];
   })
-  zotero
 ]

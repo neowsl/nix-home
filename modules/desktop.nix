@@ -63,6 +63,7 @@ in
     ]);
 
     pointerCursor = {
+      enable = true;
       gtk.enable = true;
       name = "Bibata-Modern-Classic";
       package = pkgs.bibata-cursors;
@@ -80,10 +81,7 @@ in
   };
 
   programs = {
-    dank-material-shell = {
-      enable = true;
-      dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    };
+    dank-material-shell.enable = true;
     ghostty.enable = true;
     hyprlock.enable = true;
     kitty = {

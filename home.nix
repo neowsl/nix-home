@@ -92,7 +92,7 @@ in
       nix-xilinx = "nix run gitlab:doronbehar/nix-xilinx#xilinx-shell";
       vivado = "nix run gitlab:doronbehar/nix-xilinx#vivado";
     };
-    stateVersion = "26.05";
+    stateVersion = "26.11";
     username = "neo";
   };
 

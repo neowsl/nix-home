@@ -6,6 +6,7 @@ with pkgs;
 [
   alsa-utils
   appimage-run
+  dux-gop
   fswatch
   hunspell
   hunspellDicts.en_GB-ise
