@@ -20,13 +20,13 @@ let
 in
 with pkgs;
 [
+  pkgs-unstable.antigravity-cli
   cmake
   gnumake
   just
   lazygit
   libqalculate
   lspBridgeEnv
-  pkgs-unstable.opencode
   sccache
   tree-sitter
   uv

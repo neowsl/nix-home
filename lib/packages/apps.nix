@@ -3,6 +3,7 @@
 # non-development apps
 with pkgs;
 [
+  ani-cli
   art
   audacity
   chromium

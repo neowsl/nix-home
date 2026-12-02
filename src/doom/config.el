@@ -91,7 +91,8 @@
                    (python-ts-mode . ruff)
                    (rjsx-mode . biome)
                    (tsx-ts-mode . biome)
-                   (typescript-ts-mode . biome)))
+                   (typescript-ts-mode . biome)
+                   (web-mode . biome)))
     (setf (alist-get (car entry) apheleia-mode-alist)
           (cdr entry))))
 
