@@ -12,6 +12,7 @@ in
 {
   catppuccin = {
     enable = true;
+    autoEnable = true;
     accent = "lavender";
 
     ghostty.enable = false;

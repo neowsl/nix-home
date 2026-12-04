@@ -35,6 +35,7 @@ layout {
 
 spawn-sh-at-startup "dms run"
 spawn-sh-at-startup "ghostty --initial-window=false"
+spawn-sh-at-startup "dcal run --daemon"
 
 window-rule {
     geometry-corner-radius 10

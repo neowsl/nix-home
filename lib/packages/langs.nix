@@ -6,12 +6,12 @@ with pkgs;
   air
   astro-language-server
   bash-language-server
+  beamPackages.erlang
   biome
   pkgs-unstable.bun
   clang-tools
   cling
   emmet-language-server
-  erlang
   eslint_d
   flutter
   gcc14

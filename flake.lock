@@ -78,6 +78,26 @@
         "type": "github"
       }
     },
+    "dms-plugin-registry": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796338552,
+        "narHash": "sha256-MH8j3vKedlJmcsvS1s3FDulWy+s/ZnA/0u+fgEroEA0=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
+        "rev": "4dec87d00c8ea131171365fbf9e206863bb93461",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -250,6 +270,7 @@
         "awww": "awww",
         "catppuccin": "catppuccin",
         "dms": "dms",
+        "dms-plugin-registry": "dms-plugin-registry",
         "hashword": "hashword",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_4",

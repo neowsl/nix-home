@@ -23,6 +23,7 @@ in
 {
   imports = [
     inputs.dms.homeModules.default
+    inputs.dms-plugin-registry.homeModules.default
   ];
 
   home = {
@@ -81,7 +82,12 @@ in
   };
 
   programs = {
-    dank-material-shell.enable = true;
+    dank-material-shell = {
+      enable = true;
+      plugins = {
+        modernClock.enable = true;
+      };
+    };
     ghostty.enable = true;
     hyprlock.enable = true;
     kitty = {
@@ -91,7 +97,7 @@ in
     obs-studio.enable = true;
     rofi = {
       enable = true;
-      extraConfig = {
+      settings = {
         disable-history = false;
         display-drun = "   Apps ";
         display-run = "   Run ";
@@ -105,6 +111,7 @@ in
     };
     ssh = {
       enable = true;
+      enableDefaultConfig = false;
       settings = {
         "minas-tirith" = {
           HostName = "192.168.1.12";

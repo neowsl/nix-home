@@ -14,6 +14,10 @@
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    dms-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     hashword.url = "git+https://git.nealwang.dev/neo/hashword";
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
