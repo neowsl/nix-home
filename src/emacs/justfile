@@ -1,0 +1,2 @@
+format:
+    emacs --batch -l scripts/apheleia-format.el -- *.el lisp/*.el
