@@ -245,6 +245,10 @@ machine-learning run as plain systemd services from the `immich` package
   (`/run/postgresql`), creating a dedicated `immich` database. Shares the cluster
   with Forgejo (`:5432`) — separate databases. **VectorChord** (the vector-search
   extension) is enabled automatically.
+- **Major PostgreSQL upgrades:** use the backup-first [PostgreSQL major-upgrade
+  runbook](POSTGRESQL-MAJOR-UPGRADE.md). It covers preserving versioned data
+  directories, extension-aware `pg_upgrade`, checksum compatibility, collation
+  refresh, and post-upgrade validation.
 - **Redis:** managed as `services.redis.servers.immich` (a systemd redis instance).
 - **Data:** photos/media live under the configured `mediaLocation` (default
   `/var/lib/immich`); ML model cache likewise.
