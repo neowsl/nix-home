@@ -75,7 +75,7 @@
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
 
-          extraArgs = { inherit pkgs-unstable; };
+          specialArgs = { inherit pkgs-unstable; };
 
           modules = [
             ./hosts/minas-tirith.nix
