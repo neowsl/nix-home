@@ -57,6 +57,7 @@
       extraGroups = [
         "wheel"
         "networkmanager"
+        "rex"
       ];
       linger = true; # allow systemd services to linger
     };
@@ -204,6 +205,7 @@
         ];
       };
     };
+    rex.enable = true;
     xserver = {
       enable = true;
       desktopManager.cinnamon.enable = true;
