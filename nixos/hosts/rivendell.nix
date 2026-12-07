@@ -118,6 +118,16 @@
     gvfs.enable = true;
     illum.enable = true;
     input-remapper.enable = true;
+    keyd = {
+      enable = true;
+      keyboards.default = {
+        ids = [ "*" ];
+        settings.main = {
+          capslock = "esc";
+          esc = "capslock";
+        };
+      };
+    };
     logind.settings.Login = {
       HandleLidSwitch = "suspend";
       HandlePowerKey = "suspend";
@@ -200,10 +210,7 @@
     };
     udisks2.enable = true;
     upower.enable = true;
-    xserver = {
-      enable = true;
-      xkb.options = "caps:swapescape";
-    };
+    xserver.enable = true;
   };
 
   systemd.user.services.niri.enableDefaultPath = false;
