@@ -6,13 +6,11 @@ with pkgs;
   air
   astro-language-server
   bash-language-server
-  beamPackages.erlang
   biome
   pkgs-unstable.bun
   clang-tools
   cling
   emmet-language-server
-  eslint_d
   flutter
   gcc14
   gdb
@@ -21,7 +19,6 @@ with pkgs;
   # go
   pkgs-unstable.go_1_27
   pkgs-unstable.golangci-lint
-  google-java-format
   gopls
   gotools
   haskell.compiler.ghc9103

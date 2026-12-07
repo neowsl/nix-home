@@ -27,6 +27,8 @@ with pkgs;
   lazygit
   libqalculate
   lspBridgeEnv
+  opencode
+  opencode-desktop
   sccache
   tree-sitter
   uv

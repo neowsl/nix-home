@@ -12,7 +12,6 @@ with pkgs;
   dux-calendar
   pkgs-unstable.electron-mail
   evince
-  firefox-bin
   foliate
   gimp3
   inkscape
