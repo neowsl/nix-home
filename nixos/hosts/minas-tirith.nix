@@ -51,15 +51,19 @@
 
   users = {
     defaultUserShell = pkgs.fish;
-    users.neo = {
-      isNormalUser = true;
-      hashedPasswordFile = config.sops.secrets."neo-password".path;
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "rex"
-      ];
-      linger = true; # allow systemd services to linger
+    users = {
+      neo = {
+        isNormalUser = true;
+        hashedPasswordFile = config.sops.secrets."neo-password".path;
+        extraGroups = [
+          "wheel"
+          "networkmanager"
+          "rex"
+        ];
+        linger = true; # allow systemd services to linger
+      };
+
+      rex.shell = pkgs.fish;
     };
   };
 
