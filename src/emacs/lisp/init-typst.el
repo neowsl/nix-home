@@ -5,7 +5,7 @@
   :vc (:url "https://codeberg.org/meow_king/typst-ts-mode.git")
   :mode "\\.typ\\'"
   :config
-  (setq typst-ts-indent-offset 2))
+  (setq typst-ts-mode-indent-offset 2))
 
 ;; Live Typst preview
 (use-package typst-preview
@@ -19,6 +19,6 @@
 	typst-preview-partial-rendering t)
   :general
   (my/localleader
-   "p" #'typst-preview-mode))
+    "p" #'typst-preview-mode))
 
 (provide 'init-typst)

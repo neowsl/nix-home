@@ -26,6 +26,7 @@
 
 (require 'init-lisp)
 (require 'init-markdown)
+(require 'init-nix)
 (require 'init-typst)
 
 (require 'init-leetcode)

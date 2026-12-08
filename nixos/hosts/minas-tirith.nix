@@ -205,7 +205,13 @@
         ];
       };
     };
-    rex.enable = true;
+    rex = {
+      enable = true;
+      tailscale = {
+        enable = true;
+        hostname = "minas-tirith";
+      };
+    };
     xserver = {
       enable = true;
       desktopManager.cinnamon.enable = true;
