@@ -9,27 +9,9 @@ Feel free to copy my dotfiles or leave suggestions!
 
 The common theme across all my applications! I use the **Mocha** flavour.
 
-## 📝 Editor • [Neovim](https://neovim.io)
+## 📝 Editor • [Emacs](https://www.gnu.org/software/emacs)
 
-A sweet command-based editor that speeds up coding.
-Even if you don't want to use Neovim, I recommend getting a Vim bindings plugin in an editor like VSCode.
-All of my config for Neovim is under `src/nvim`.
-I use [lazy.nvim](https://github.com/folke/lazy.nvim) to manage plugins.
-
-<details><summary>Awesome plugins ✨</summary>
-
-- `nvim-treesitter`: Improved syntax highlighting
-- `nvim-cmp`: Code completion engine
-- `lspsaga.nvim`: Improved LSP commands
-- `conform.nvim` & `nvim-lint`: Formatting and linting
-- `telescope.nvim`: Fast fuzzy finder (No directory trees here!)
-- `harpoon`: Quick navigation
-- `lualine.nvim` & `bufferline.nvim`: Top and bottom lines UI
-- `dashboard-nvim`: Startup page
-- `nvim-material-icon`: Icon set for files
-- `presence.nvim`: Discord rich presence to flex
-
-</details>
+Converted from [Neovim](https://neovim.io) - Emacs is a highly configurable operating system that is also a decent text editor if you install the [Evil](https://github.com/emacs-evil/evil) extension.
 
 ## 💾 Terminal • [Ghostty](https://ghostty.org)
 
