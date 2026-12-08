@@ -23,6 +23,7 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs =
@@ -72,6 +73,8 @@
           ./modules/desktop.nix
         ];
         minas-tirith = mkHome [
+          inputs.rex.homeManagerModules.default
+
           ./hosts/minas-tirith.nix
           ./modules/server.nix
         ];

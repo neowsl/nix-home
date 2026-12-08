@@ -51,19 +51,14 @@
 
   users = {
     defaultUserShell = pkgs.fish;
-    users = {
-      neo = {
-        isNormalUser = true;
-        hashedPasswordFile = config.sops.secrets."neo-password".path;
-        extraGroups = [
-          "wheel"
-          "networkmanager"
-          "rex"
-        ];
-        linger = true; # allow systemd services to linger
-      };
-
-      rex.shell = pkgs.fish;
+    users.neo = {
+      isNormalUser = true;
+      hashedPasswordFile = config.sops.secrets."neo-password".path;
+      extraGroups = [
+        "wheel"
+        "networkmanager"
+      ];
+      linger = true; # allow systemd services to linger
     };
   };
 
@@ -207,13 +202,6 @@
           "hmac-sha2-512"
           "hmac-sha2-256"
         ];
-      };
-    };
-    rex = {
-      enable = true;
-      tailscale = {
-        enable = true;
-        hostname = "minas-tirith";
       };
     };
     xserver = {

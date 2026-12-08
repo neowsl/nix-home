@@ -22,8 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
-
     catppuccin.url = "github:catppuccin/nix/release-26.11";
 
     forgesync = {
@@ -39,7 +37,6 @@
       flake-utils,
       lanzaboote,
       sops-nix,
-      rex,
       catppuccin,
       forgesync,
       ...
@@ -86,7 +83,6 @@
 
             catppuccin.nixosModules.catppuccin
             sops-nix.nixosModules.sops
-            rex.nixosModules.default
             forgesync.nixosModules.default
           ];
         };
