@@ -23,6 +23,7 @@
 (require 'init-project)
 (require 'init-git)
 (require 'init-terminals)
+(require 'init-ai)
 
 (require 'init-lisp)
 (require 'init-markdown)
