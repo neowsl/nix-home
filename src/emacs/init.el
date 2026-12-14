@@ -29,6 +29,7 @@
 (require 'init-markdown)
 (require 'init-nix)
 (require 'init-typst)
+(require 'init-zig)
 
 (require 'init-leetcode)
 

@@ -12,7 +12,8 @@
 	  rust-ts-mode
 	  typescript-ts-mode
 	  tsx-ts-mode
-	  yaml-ts-mode)
+	  yaml-ts-mode
+	  zig-ts-mode)
 	 . eglot-ensure)
   :general
   (my/leader
