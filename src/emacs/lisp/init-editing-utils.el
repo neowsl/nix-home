@@ -27,6 +27,9 @@
 ;; Refresh if file changes on disk
 (global-auto-revert-mode)
 
+;; Too lazy to type yes/no
+(setopt use-short-answers t)
+
 ;; Trim whitespace
 (use-package ws-butler
   :ensure t
