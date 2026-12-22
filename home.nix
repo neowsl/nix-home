@@ -82,7 +82,7 @@ in
       BAT_THEME = "Catppuccin Mocha";
       BIOME_BINARY = "${pkgs.biome}/bin/biome";
       DOOMDIR = "${config.home.homeDirectory}/.config/home-manager/src/doom";
-      # EDITOR = "nvim";
+      EDITOR = "nvim";
       PF_INFO = "ascii title os uptime pkgs wm shell editor";
     };
     shellAliases = {
@@ -170,7 +170,7 @@ in
     enable = true;
     package = pkgs-unstable.emacs-pgtk;
     client.enable = true;
-    defaultEditor = true;
+    # defaultEditor = true;
     socketActivation.enable = false;
     startWithUserSession = "graphical";
     extraOptions = [ "--init-directory=${config.home.homeDirectory}/.config/emacs" ];

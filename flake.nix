@@ -24,6 +24,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex-rune.url = "github:shuv1337/rex-rune";
   };
 
   outputs =
@@ -69,6 +70,8 @@
     {
       homeConfigurations = {
         rivendell = mkHome [
+          inputs.rex.homeManagerModules.default
+
           ./hosts/rivendell.nix
           ./modules/desktop.nix
         ];

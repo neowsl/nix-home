@@ -1,4 +1,9 @@
-{ pkgsets, ... }:
+{
+  inputs,
+  pkgs,
+  pkgsets,
+  ...
+}:
 
 {
   home.packages =
@@ -8,5 +13,10 @@
     ++ pkgsets.fonts
     ++ pkgsets.fun
     ++ pkgsets.langs
-    ++ pkgsets.system;
+    ++ pkgsets.system
+    ++ [
+      inputs.rex-rune.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
+
+  services.rex.enable = true;
 }

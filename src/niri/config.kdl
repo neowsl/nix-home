@@ -62,6 +62,7 @@ binds {
 
     Mod+C      { close-window; }
     Mod+Return { spawn "ghostty"; }
+    Mod+R      { spawn "rex-rune"; }
     Mod+E      { spawn "emacsclient" "-c" "-a" ""; }
     Mod+B      { spawn "zen"; }
     Mod+M      { spawn "dfiles"; }
@@ -130,8 +131,8 @@ binds {
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
 
-    Mod+R { switch-preset-column-width; }
-    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Semicolon       { switch-preset-column-width; }
+    Mod+Shift+Semicolon { switch-preset-column-width-back; }
 
     Mod+Space { maximize-column; }
     Mod+Shift+Space { fullscreen-window; }

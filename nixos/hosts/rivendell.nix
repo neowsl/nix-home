@@ -14,6 +14,12 @@
       "nix-command"
       "flakes"
     ];
+
+    # rex-rune build cache
+    extra-substituters = [ "https://rex-rune.cachix.org" ];
+    extra-trusted-public-keys = [
+      "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
+    ];
   };
 
   time.timeZone = "America/Los_Angeles";
@@ -159,6 +165,7 @@
       ];
     };
     ratbagd.enable = true;
+    tailscale.enable = true;
     tlp = {
       enable = true;
       settings = {

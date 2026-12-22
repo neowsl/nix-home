@@ -9,9 +9,9 @@ Feel free to copy my dotfiles or leave suggestions!
 
 The common theme across all my applications! I use the **Mocha** flavour.
 
-## 📝 Editor • [Emacs](https://www.gnu.org/software/emacs)
+## 📝 Editor • [Neovim](https://neovim.io) / [Emacs](https://www.gnu.org/software/emacs)
 
-Converted from [Neovim](https://neovim.io) - Emacs is a highly configurable operating system that is also a decent text editor if you install the [Evil](https://github.com/emacs-evil/evil) extension.
+I'll switch between the two every few months. Neovim is a blazingly-fast text modal editor. Emacs is a highly configurable operating system that happens to also be a decent text editor if you install the [Evil](https://github.com/emacs-evil/evil) extension.
 
 ## 💾 Terminal • [Ghostty](https://ghostty.org)
 
