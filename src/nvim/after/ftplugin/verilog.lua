@@ -1,2 +1,2 @@
-vim.o.expandtab = true
-vim.o.commentstring = "// %s"
+vim.bo.expandtab = true
+vim.bo.commentstring = "// %s"

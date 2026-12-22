@@ -1,3 +1,3 @@
-vim.o.shiftwidth = 2
-vim.o.tabstop = 2
-vim.o.commentstring = "// %s"
+vim.bo.shiftwidth = 2
+vim.bo.tabstop = 2
+vim.bo.commentstring = "// %s"

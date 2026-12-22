@@ -1,6 +1,6 @@
-vim.o.expandtab = true
-vim.o.shiftwidth = 2
-vim.o.tabstop = 2
+vim.bo.expandtab = true
+vim.bo.shiftwidth = 2
+vim.bo.tabstop = 2
 
 vim.keymap.set("n", "<Leader>e", function()
 	vim.fn.jobstart(

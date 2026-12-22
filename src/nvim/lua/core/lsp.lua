@@ -1,3 +1,5 @@
+-- use native Neovim lsp
+-- discover servers at https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md
 local servers = {
 	"astro",
 	"bashls",
@@ -33,10 +35,6 @@ vim.lsp.config("hls", {
 	},
 })
 
-vim.lsp.config("html", {
-	filetypes = { "html", "elixir", "heex" },
-})
-
 vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
@@ -45,17 +43,6 @@ vim.lsp.config("lua_ls", {
 				disable = { "missing-fields" },
 			},
 			workspace = { checkThirdParty = false },
-		},
-	},
-})
-
-vim.lsp.config("tailwindcss", {
-	settings = {
-		tailwindCSS = {
-			includeLanguages = {
-				elixir = "html-eex",
-				heex = "html-eex",
-			},
 		},
 	},
 })

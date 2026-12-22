@@ -104,8 +104,6 @@ return {
 	{ "nvim-lua/plenary.nvim", lazy = true },
 	-- hlsearch functionality
 	"romainl/vim-cool",
-	-- cool UI
-	"stevearc/dressing.nvim",
 	{
 		"tpope/vim-commentary",
 		event = "VeryLazy",
