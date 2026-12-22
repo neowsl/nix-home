@@ -50,10 +50,10 @@ vim.lsp.config("lua_ls", {
 vim.lsp.enable(servers)
 
 vim.diagnostic.config {
-	virtual_text = false,
 	virtual_lines = {
 		only_current_line = true,
 	},
+	virtual_text = false,
 	signs = {
 		text = {
 			[vim.diagnostic.severity.ERROR] = "●",
