@@ -1,0 +1,98 @@
+{
+	"Competitive programming main": {
+		"prefix": "cp",
+		"description": "C++ competitive programming main",
+		"body": [
+			"#include <bits/stdc++.h>",
+			"#define int long long",
+			"using namespace std;",
+			"",
+			"int32_t main() {",
+			"\tios::sync_with_stdio(false);",
+			"\tcin.tie(nullptr);",
+			"",
+			"\t$0",
+			"",
+			"\treturn 0;",
+			"}"
+		]
+	},
+	"Connect input and output": {
+		"prefix": "rf",
+		"description": "Read from and write to files with a shared basename",
+		"body": [
+			"freopen(\"${1:file}.in\", \"r\", stdin);",
+			"freopen(\"${1:file}.out\", \"w\", stdout);",
+			"$0"
+		]
+	},
+	"Binary search for minimum": {
+		"prefix": "bs_min",
+		"body": [
+			"int low = 0, high = N;",
+			"while (low < high) {",
+			"\tint mid = (low + high) / 2;",
+			"",
+			"\tif (is_possible(mid))",
+			"\t\thigh = mid;",
+			"\telse",
+			"\t\tlow = mid + 1;",
+			"}",
+			"$0"
+		]
+	},
+	"Binary search for maximum": {
+		"prefix": "bs_max",
+		"body": [
+			"int low = 0, high = N;",
+			"while (low < high) {",
+			"\tint mid = (low + high) / 2 + (low + high) % 2;",
+			"",
+			"\tif (is_possible(mid))",
+			"\t\tlow = mid;",
+			"\telse",
+			"\t\thigh = mid - 1;",
+			"}",
+			"$0"
+		]
+	},
+	"Depth-first search": {
+		"prefix": "dfs",
+		"body": [
+			"void dfs(int node) {",
+			"\tif (visited[node])",
+			"\t\treturn;",
+			"\tvisited[node] = 1;",
+			"",
+			"\tfor (int u : adj[node])",
+			"\t\tdfs(u);",
+			"}",
+			"$0"
+		]
+	},
+	"Disjoint-set union": {
+		"prefix": "dsu",
+		"body": [
+			"struct dsu {",
+			"\tstd::vector<int> e;",
+			"",
+			"\tdsu(int N) { e.assign(N, -1); }",
+			"",
+			"\tint find(int x) { return e[x] < 0 ? x : e[x] = find(e[x]); }",
+			"\tbool same_set(int x, int y) { return find(x) == find(y); }",
+			"\tint size(int x) { return -e[find(x)]; }",
+			"\tbool unite(int x, int y) {",
+			"\t\tx = find(x), y = find(y);",
+			"\t\tif (x == y)",
+			"\t\t\treturn 0;",
+			"\t\tif (e[x] > e[y])",
+			"\t\t\tstd::swap(x, y);",
+			"\t\te[x] += e[y];",
+			"\t\te[y] = x;",
+			"\t\treturn 1;",
+			"\t}",
+			"};",
+			"$0"
+		]
+	}
+}

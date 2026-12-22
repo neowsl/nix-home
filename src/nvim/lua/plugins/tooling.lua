@@ -34,7 +34,7 @@ return {
 				yaml = { "biome-check" },
 			},
 			format_after_save = {
-				lsp_fallback = true,
+				lsp_format = "fallback",
 				quiet = true,
 			},
 			formatters = {
