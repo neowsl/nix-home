@@ -22,6 +22,20 @@ return {
 		"folke/todo-comments.nvim",
 		opts = {},
 	},
+	{
+		"folke/which-key.nvim",
+		event = "VeryLazy",
+		opts = {},
+		keys = {
+			{
+				"<Leader>?",
+				function()
+					require("which-key").show { global = false }
+				end,
+				desc = "Show buffer-local keymaps",
+			},
+		},
+	},
 	-- {
 	-- 	"glacambre/firenvim",
 	-- 	build = ":call firenvim#install(0)",
@@ -91,12 +105,14 @@ return {
 		keys = {
 			{
 				"<Leader>n",
-				":Yazi cwd<CR>",
+				"<cmd>Yazi cwd<CR>",
+				desc = "Open Yazi at cwd",
 				silent = true,
 			},
 			{
 				"<Leader>N",
-				":Yazi<CR>",
+				"<cmd>Yazi<CR>",
+				desc = "Open Yazi at the current file's directory",
 				silent = true,
 			},
 		},
@@ -104,18 +120,6 @@ return {
 	{ "nvim-lua/plenary.nvim", lazy = true },
 	-- hlsearch functionality
 	"romainl/vim-cool",
-	{
-		"tpope/vim-commentary",
-		event = "VeryLazy",
-		keys = {
-			{
-				"<Leader>c",
-				":Commentary<CR>",
-				mode = { "n", "v" },
-				silent = true,
-			},
-		},
-	},
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",

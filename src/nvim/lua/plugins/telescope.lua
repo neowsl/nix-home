@@ -62,6 +62,7 @@ return {
 				function()
 					require("telescope.builtin").find_files()
 				end,
+				desc = "Find files",
 				silent = true,
 			},
 			{
@@ -69,6 +70,7 @@ return {
 				function()
 					require("telescope.builtin").live_grep()
 				end,
+				desc = "Open live grep",
 				silent = true,
 			},
 			{
@@ -76,6 +78,7 @@ return {
 				function()
 					require("telescope.builtin").diagnostics()
 				end,
+				desc = "Open diagnostics",
 				silent = true,
 			},
 			{
@@ -83,6 +86,7 @@ return {
 				function()
 					require("telescope.builtin").treesitter()
 				end,
+				desc = "Open treesitter picker",
 				silent = true,
 			},
 		},

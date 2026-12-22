@@ -1,11 +1,11 @@
-vim.keymap.set("n", "<Leader><Up>", "<C-w>k")
-vim.keymap.set("n", "<Leader><Left>", "<C-w>h")
-vim.keymap.set("n", "<Leader><Down>", "<C-w>j")
-vim.keymap.set("n", "<Leader><Right>", "<C-w>l")
+vim.keymap.set("n", "<Leader>bq", "<cmd>bdelete<CR>", {
+	desc = "Close buffer",
+	silent = true,
+})
 
-vim.keymap.set("n", "<Leader>q", ":bdelete<CR>", { silent = true })
-
-vim.keymap.set("n", "<Leader>y", ":%y<CR>")
+vim.keymap.set("n", "<Leader>y", "<cmd>%y<CR>", {
+	desc = "Yank entire buffer",
+})
 
 vim.keymap.set("n", "k", "gk", { silent = true })
 vim.keymap.set("n", "j", "gj", { silent = true })

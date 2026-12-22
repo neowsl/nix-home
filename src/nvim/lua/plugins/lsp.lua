@@ -21,10 +21,30 @@ return {
 			},
 		},
 		keys = {
-			{ "K", ":Lspsaga hover_doc<CR>", silent = true },
-			{ "<Leader>a", ":Lspsaga code_action<CR>", silent = true },
-			{ "<Leader>r", ":Lspsaga rename<CR>", silent = true },
-			{ "<Leader>f", ":Lspsaga finder<CR>", silent = true },
+			{
+				"K",
+				":Lspsaga hover_doc<CR>",
+				desc = "Hover docs",
+				silent = true,
+			},
+			{
+				"<Leader>ca",
+				":Lspsaga code_action<CR>",
+				desc = "View code actions",
+				silent = true,
+			},
+			{
+				"<Leader>cr",
+				":Lspsaga rename<CR>",
+				desc = "Rename symbol",
+				silent = true,
+			},
+			{
+				"<Leader>cf",
+				":Lspsaga finder<CR>",
+				desc = "Open LSP finder",
+				silent = true,
+			},
 		},
 	},
 	{
