@@ -132,6 +132,8 @@
         ingress = {
           "git.nealwang.dev" = "http://localhost:3001";
           "rss.nealwang.dev" = "http://localhost:3002";
+          # port 3000 is used by Immich
+          "wallpapers.nealwang.dev" = "http://localhost:3004";
           "photos.nealwang.dev" = "http://localhost:2283";
         };
       };
@@ -188,6 +190,27 @@
         FEVER = 1;
         LISTEN_ADDR = "127.0.0.1:3002";
         POLLING_FREQUENCY = 60;
+      };
+    };
+    nginx = {
+      enable = true;
+      virtualHosts."wallpapers.nealwang.dev" = {
+        listen = [
+          {
+            addr = "127.0.0.1";
+            port = 3004;
+          }
+        ];
+        root = "/var/lib/wallpapers";
+
+        locations."= /wallpapers.json".extraConfig = ''
+          add_header Access-Control-Allow-Origin * always;
+          add_header Cache-Control "no-store" always;
+        '';
+
+        locations."/".extraConfig = ''
+          autoindex off;
+        '';
       };
     };
     openssh = {
