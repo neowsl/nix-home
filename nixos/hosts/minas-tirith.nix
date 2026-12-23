@@ -59,6 +59,9 @@
         "networkmanager"
       ];
       linger = true; # allow systemd services to linger
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB5KPYdxu6jltkCLAvofOJz7axBWBMDyToSf/7UfvkJm neo@rivendell"
+      ];
     };
   };
 
