@@ -136,7 +136,7 @@ in
       settings = {
         user = {
           name = "Neal Wang";
-          email = "nealwang.sh@protonmail.com";
+          email = "me@nealwang.dev";
         };
         credential.helper = "store";
         init.defaultBranch = "main";
