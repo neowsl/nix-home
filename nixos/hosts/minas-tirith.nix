@@ -277,6 +277,11 @@
         image = "codeberg.org/git-pages/git-pages:latest";
         ports = [ "127.0.0.1:4000:3000" ];
         volumes = [ "/var/lib/git-pages/data:/app/data" ];
+        environment = {
+          # raise limits for larger builds
+          PAGES_LIMITS_MAX_SITE_SIZE = "512M";
+          PAGES_LIMITS_UPDATE_TIMEOUT = "5m";
+        };
       };
     };
   };
