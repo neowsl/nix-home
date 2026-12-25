@@ -135,6 +135,7 @@
           # port 3000 is used by Immich
           "wallpapers.nealwang.dev" = "http://localhost:3004";
           "photos.nealwang.dev" = "http://localhost:2283";
+          "folio.nealwang.dev" = "http://localhost:7211";
         };
       };
     };
@@ -272,15 +273,27 @@
     docker.enable = true;
     oci-containers = {
       backend = "docker";
-      containers.git-pages = {
-        # static sites all on port 4000
-        image = "codeberg.org/git-pages/git-pages:latest";
-        ports = [ "127.0.0.1:4000:3000" ];
-        volumes = [ "/var/lib/git-pages/data:/app/data" ];
-        environment = {
-          # raise limits for larger builds
-          PAGES_LIMITS_MAX_SITE_SIZE = "512M";
-          PAGES_LIMITS_UPDATE_TIMEOUT = "5m";
+      containers = {
+        git-pages = {
+          # static sites all on port 4000
+          image = "codeberg.org/git-pages/git-pages:latest";
+          ports = [ "127.0.0.1:4000:3000" ];
+          volumes = [ "/var/lib/git-pages/data:/app/data" ];
+          environment = {
+            # raise limits for larger builds
+            PAGES_LIMITS_MAX_SITE_SIZE = "512M";
+            PAGES_LIMITS_UPDATE_TIMEOUT = "5m";
+          };
+        };
+        immich-folio = {
+          image = "ghcr.io/phareworks/immich-folio:0.24.0";
+          ports = [ "127.0.0.1:7211:7211" ];
+          volumes = [ "/var/lib/immich-folio/content:/app/content" ];
+          environment = {
+            IMMICH_API_URL = "http://host.docker.internal:2283";
+            TRUSTED_PROXY_HOPS = "1";
+          };
+          extraOptions = [ "--add-host=host.docker.internal:host-gateway" ];
         };
       };
     };

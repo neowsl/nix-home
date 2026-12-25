@@ -20,12 +20,13 @@ laptops (rivendell, osgiliath) — Cloudflare Mesh clients (WARP)
 minas-tirith (server, 192.168.1.12, WiFi wlp0s20f0u4, NixOS) — Mesh node (Mesh IP 100.96.0.3)
    ├── sshd :22            (hardened, TrustedUserCAKeys = Cloudflare CA)
    ├── cloudflare-warp     (headless Mesh node, Traffic+DNS mode, owns :53)
-├── cloudflared tunnel  876e057d-dd25-4e7a-89c8-f242719b4a6a
-    │     git.nealwang.dev      → http://localhost:3001
-    │     photos.nealwang.dev   → http://localhost:2283  (Immich)
-    │     maelstrom.nealwang.dev → http://localhost:4000
-    │   (routing for this tunnel is dashboard-managed, see Gotchas)
-    └── icewm via startx             (TV mode, no display manager)
+   ├── cloudflared tunnel  876e057d-dd25-4e7a-89c8-f242719b4a6a
+   │     git.nealwang.dev      → http://localhost:3001
+   │     photos.nealwang.dev   → http://localhost:2283  (Immich)
+   │     folio.nealwang.dev    → http://localhost:7211  (Immich Folio)
+   │     maelstrom.nealwang.dev → http://localhost:4000
+   │   (routing for this tunnel is dashboard-managed, see Gotchas)
+   └── icewm via startx             (TV mode, no display manager)
 ```
 
 ## Key identifiers
@@ -48,12 +49,15 @@ minas-tirith (server, 192.168.1.12, WiFi wlp0s20f0u4, NixOS) — Mesh node (Mesh
    - `minas-tirith.nealwang.dev` → `876e057d-....cfargotunnel.com` (proxied)
    - `adguard.nealwang.dev`      → `876e057d-....cfargotunnel.com` (proxied)
    - `photos.nealwang.dev`       → `876e057d-....cfargotunnel.com` (proxied, Immich)
+   - `folio.nealwang.dev`        → `876e057d-....cfargotunnel.com` (proxied, Immich Folio)
    - Use **single-level** hostnames only: Universal SSL covers `*.nealwang.dev`
      (one level). `adguard.minas-tirith.nealwang.dev` fails TLS for this reason.
 2. **Tunnel** — tunnel itself created from a machine holding the account cert
    (`cloudflared tunnel login` → `~/.cloudflared/cert.pem`), but **routing is
    dashboard-managed** (see Gotchas): add public hostnames under the tunnel's
-   **Routes / Public Hostnames**, not DNS Records.
+   **Routes / Public Hostnames**, not DNS Records. Add `folio.nealwang.dev` →
+   `http://localhost:7211`; leave `photos.nealwang.dev` → `http://localhost:2283`
+   unchanged unless intentionally moving Immich behind Folio.
 3. **Zero Trust → Settings → Service credentials → SSH**: created the account-level
    SSH CA. Public key (copied to server):
    ```
@@ -88,6 +92,9 @@ SSH key + laptop admin key, see `nixos/.sops.yaml`) and are deployed by sops-nix
 - `/etc/forgejo-runner/config.yaml` — rendered by
   `sops.templates."forgejo-runner-config.yaml"` from `forgejo-runner-uuid` +
   `forgejo-runner-token` (static `url`/`labels` stay in Nix).
+- Immich Folio's read-only Immich API key is entered in its first-run wizard and
+  stored in `/var/lib/immich-folio/content/install.json` (mode `0600`); it is app
+  state on the server and must not be committed to this repo.
 - `neo` password hash — `sops.secrets."neo-password"` (`neededForUsers=true`).
 - `forgesync.env` (`SOURCE_TOKEN`/`TARGET_TOKEN`/`MIRROR_TOKEN`) — GitHub/Forgejo
   backup tokens, referenced by the forgesync job's `secretFile`.
@@ -233,7 +240,7 @@ Forgejo then pushes code itself every 8h + on every commit.
 - Verify: `systemctl is-active forgesync-job-github.timer` (also in
   `just verify-homelab`); `journalctl -u forgesync-job-github.service`.
 
-## Immich (`photos.nealwang.dev`)
+## Immich (`photos.nealwang.dev`) and Immich Folio (`folio.nealwang.dev`)
 
 Self-hosted photo/video manager, exposed publicly via the tunnel. Managed by the
 nixpkgs **`services.immich`** NixOS module — **no docker containers**. Server and
@@ -252,8 +259,8 @@ machine-learning run as plain systemd services from the `immich` package
 - **Redis:** managed as `services.redis.servers.immich` (a systemd redis instance).
 - **Data:** photos/media live under the configured `mediaLocation` (default
   `/var/lib/immich`); ML model cache likewise.
-- The server binds `127.0.0.1:2283` (module default port), reached via the tunnel;
-  firewall untouched.
+- The current host config binds Immich to `0.0.0.0:2283` and opens that port in the
+  NixOS firewall; it is reached via the tunnel and is also reachable on the LAN.
 
 **First-run:** `http://localhost:2283` (or `https://photos.nealwang.dev`) → the admin
 sign-up screen appears once; set the app URL to `https://photos.nealwang.dev`.
@@ -262,6 +269,28 @@ First ML model download + photo processing is RAM/CPU-heavy.
 - **Optional hardening:** `photos.nealwang.dev` is public (auth'd by Immich). To put
   Cloudflare Access in front of the photos, add a self-hosted Access app + policy for
   `photos.nealwang.dev` (same flow as the SSH app above). TODO.
+
+Immich Folio is a public-facing portfolio backed by Immich. Its NixOS OCI container
+uses the published `ghcr.io/phareworks/immich-folio:0.24.0` image, persists content
+under `/var/lib/immich-folio/content`, and binds `127.0.0.1:7211` for the tunnel.
+The container reaches the host Immich service via Docker's `host-gateway` mapping at
+`host.docker.internal:2283`. `TRUSTED_PROXY_HOPS=1` lets Folio use the visitor IP
+forwarded by Cloudflare. Its local `cloudflared` ingress is declared in
+`nixos/hosts/minas-tirith.nix`, but the authoritative route must also be added in the
+Cloudflare tunnel dashboard above.
+
+**First-run:** after deployment and adding the tunnel route, open
+`https://folio.nealwang.dev/install?token=<token>`. Get the one-time token from
+`docker logs immich-folio` (or `journalctl -u docker-immich-folio.service`) on the
+server. In Immich, create a dedicated API key under **Account Settings → API Keys**
+with read-only scopes `album.read`, `asset.read`, and `asset.view`; add
+`asset.download` only for original downloads/zoom. Immich Folio requires Immich 3.0
+or newer. The wizard stores the key in `install.json`, creates the site configuration,
+and sets the admin password. Only albums listed in Folio's gallery configuration are
+published.
+
+> `photos.nealwang.dev` still routes directly to Immich. Adding Folio at
+> `folio.nealwang.dev` does not hide or replace that existing Immich endpoint.
 
 ## Verification
 
@@ -273,11 +302,14 @@ dig doubleclick.net @192.168.1.1      # 0.0.0.0  (router forwards to AdGuard)
 dig +short git.nealwang.dev           # Cloudflare edge IPs
 curl -sI https://git.nealwang.dev    # 200  (Forgejo)
 curl -sI https://photos.nealwang.dev  # 200  (Immich)
+curl -sI https://folio.nealwang.dev   # 200  (Immich Folio)
 ssh minas-tirith hostname # minas-tirith  (direct via WARP Infra Access)
 ssh minas-tirith 'sudo sshd -T | grep -i macs'
 systemctl is-active cloudflared-tunnel-876e057d-dd25-4e7a-89c8-f242719b4a6a.service
 systemctl status forgejo-runner        # runner gimli, label mordor
 systemctl status immich-server         # Immich server (services.immich)
+systemctl is-active docker-immich-folio.service
+curl -fsS http://127.0.0.1:7211/api/health
 systemctl is-active immich-machine-learning postgresql redis-immich
 systemctl is-active forgesync-job-github.timer  # GitHub backup (daily)
 ```
